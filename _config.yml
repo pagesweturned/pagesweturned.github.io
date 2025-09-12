@@ -6,8 +6,7 @@ title: Richa Priyanka # the website title (if blank, full name will be used inst
 first_name: Richa
 middle_name:
 last_name: Priyanka
-contact_note: >
-  Email is the best way to reach me. For collaborations, please include a short summary and relevant links.
+contact_note: 
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   University of Michigan CS PhD student researching internet measurement & network security.
 footer_text: >
