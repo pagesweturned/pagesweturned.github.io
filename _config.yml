@@ -162,7 +162,7 @@ exclude:
   - _pages/publications
   - _pages/teaching
   - _pages/people
-  - _pages/submenus
+  - _pages/dropdrown
 keep_files:
   - CNAME
   - .nojekyll
