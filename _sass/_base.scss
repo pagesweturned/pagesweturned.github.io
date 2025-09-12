@@ -406,19 +406,19 @@ ul.task-list input[type="checkbox"] {
 
     a {
       img {
-        width: 3.2rem;
-        height: 3.2rem;
+        width: 2.2rem;
+        height: 2.2rem;
         margin-bottom: 1rem;
       }
 
       svg {
-        width: 3.5rem;
-        height: 4rem;
+        width: 2.5rem;
+        height: 3.2rem;
         margin-bottom: 0.5rem;
 
         image {
-          width: 3.5rem;
-          height: 3.5rem;
+          width: 2.5rem;
+          height: 2.5rem;
         }
       }
 
@@ -474,7 +474,9 @@ ul.task-list input[type="checkbox"] {
 
 // Footer
 footer.fixed-bottom {
-  background-color: var(--global-footer-bg-color);
+  //background-color: var(--global-footer-bg-color);
+  background-image: url("{{ '/assets/img/bird.webp' | relative_url }}");
+  background-size: min(1200px, 95%);
   font-size: 0.75rem;
 
   .container {
