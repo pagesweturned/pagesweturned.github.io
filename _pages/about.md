@@ -6,7 +6,7 @@ subtitle: CSE Ph.D. student at <a href='https://umich.edu/'>University of Michig
 
 profile:
   align: right
-  image: prof_pic.jpg
+  image: Richa Priyanka.JPG
   image_circular: false # crops the image to make it circular
   more_info: >
     <p>555 your office number</p>
