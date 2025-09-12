@@ -159,6 +159,10 @@ exclude:
   - readme_preview/
   - vendor
   - _pages/projects
+  - _pages/publications
+  - _pages/teaching
+  - _pages/people
+  - _pages/submenus
 keep_files:
   - CNAME
   - .nojekyll
