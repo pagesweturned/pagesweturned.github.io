@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: <a href='#'>University of Michigan</a>. Address. Contacts. Motto. Etc.
+subtitle: CSE Ph.D. student at <a href='https://umich.edu/'>University of Michigan</a>
 
 profile:
   align: right
