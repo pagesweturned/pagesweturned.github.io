@@ -1,0 +1,9 @@
+/* Footer background image */
+footer.sticky-bottom {
+    background-image: url("{{ '/assets/img/bird.webp' | relative_url }}");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: min(1200px, 95%);
+    padding-top: 4rem; /* creates space so text doesn't overlap the image */
+  }
+  
