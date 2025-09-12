@@ -11,7 +11,7 @@ ninja.data = [{
     },
   },{id: "nav-cv",
           title: "cv",
-          description: "Richa Priyanka, PhD CS University of Michigan CV",
+          description: "Richa Priyanka, PhD Computer Science University of Michigan",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
