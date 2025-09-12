@@ -49,8 +49,7 @@
       "area": "Cybersecurity",
       "studyType": "MS",
       "startDate": "2021",
-      "endDate": "2023",
-      "courses": ["Network Security", "Applied Cryptography", "Secure Computer Systems"]
+      "endDate": "2023"
     }
   ],
   "languages": [
