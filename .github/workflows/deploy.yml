@@ -41,7 +41,11 @@ jobs:
             libffi-dev \
             libssl-dev \
             imagemagick
-
+      - name: Install ImageMagick properly
+        run: |
+            sudo apt-get remove -y imagemagick
+            sudo apt-get install -y imagemagick-6.q16
+            sudo ln -sf /usr/bin/convert-im6.q16 /usr/local/bin/convert
       - name: Install Python deps (optional)
         run: pip install --upgrade nbconvert
 
