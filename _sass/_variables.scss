@@ -19,7 +19,7 @@ $green-color-dark: #009f06 !default;
 $green-color-light: #ddffdd !default;
 $green-color-bright: #11d68b !default;
 $terracota-color: #b54209 !default;
-$light-purple-color: color.adjust($purple-color, $lightness: 25%);
+$light-purple-color: color.adjust($terracota-color, $lightness: 25%);
 $pink-color: #f92080 !default;
 $pink-color-light: #ffdddd !default;
 $yellow-color: #efcc00 !default;
@@ -29,12 +29,12 @@ $grey-color-light: color.adjust($grey-color, $lightness: 40%);
 $grey-color-dark: #1c1c1d;
 $grey-900: #212529;
 
-$white-color: #ffffff !default;
+$white-color: #FAFAF7 !default;
 $black-color: #000000 !default;
 
 // Theme colors
 
-$code-bg-color-light: rgba($purple-color, 0.05);
+$code-bg-color-light: rgba($terracota-color, 0.05);
 $code-bg-color-dark: #2c3237 !default;
 
 // Font awesome location
