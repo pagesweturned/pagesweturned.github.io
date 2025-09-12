@@ -12,6 +12,7 @@
     see https://stackoverflow.com/a/75119417
   -->
   <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+  <link rel="canonical" href="{{ page.url | absolute_url | replace: 'index.html','' }}">
 {% endif %}
 
 {% capture author_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
@@ -242,3 +243,6 @@
     }
   </script>
 {% endif %}
+
+
+
