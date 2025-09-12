@@ -17,21 +17,18 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
 
-      # 👉 Use Ruby 3.2 so gems like activesupport 8.x and bundler 2.7.x are satisfied
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.2"
           bundler-cache: true
 
-      # Python is only needed for nbconvert examples; 3.11 is stable on runners
       - name: Setup Python 🐍
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
 
-      # Native libs needed by common Jekyll gems (nokogiri, ffi, etc.)
       - name: Install system dependencies 🛠️
         run: |
           sudo apt-get update
@@ -47,16 +44,11 @@ jobs:
       - name: Install Python deps (optional)
         run: pip install --upgrade nbconvert
 
-      # Install Ruby gems before building
-      - name: Install Ruby gems 💎
-        run: bundle install --jobs 4 --retry 3
-
       - name: Build site 🔧
         run: |
           export JEKYLL_ENV=production
           bundle exec jekyll build
 
-      # Optional optimization; you can comment this block out if you don't use purgecss yet
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss
