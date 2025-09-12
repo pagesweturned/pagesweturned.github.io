@@ -2,13 +2,9 @@ name: Deploy site
 
 on:
   push:
-    branches:
-      - master
-      - main
+    branches: [main, master]
   pull_request:
-    branches:
-      - master
-      - main
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -21,26 +17,37 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
 
+      # 👉 Use Ruby 3.2 so gems like activesupport 8.x and bundler 2.7.x are satisfied
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.1"
+          ruby-version: "3.2"
           bundler-cache: true
 
+      # Python is only needed for nbconvert examples; 3.11 is stable on runners
       - name: Setup Python 🐍
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"   # 3.13 is very new; 3.11 is safer
+          python-version: "3.11"
           cache: "pip"
 
+      # Native libs needed by common Jekyll gems (nokogiri, ffi, etc.)
       - name: Install system dependencies 🛠️
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential libxml2-dev libxslt1-dev libz-dev libffi-dev imagemagick
+          sudo apt-get install -y \
+            build-essential \
+            libxml2-dev \
+            libxslt1-dev \
+            libz-dev \
+            libffi-dev \
+            libssl-dev \
+            imagemagick
 
-      - name: Install Python deps
+      - name: Install Python deps (optional)
         run: pip install --upgrade nbconvert
 
+      # Install Ruby gems before building
       - name: Install Ruby gems 💎
         run: bundle install --jobs 4 --retry 3
 
@@ -49,10 +56,11 @@ jobs:
           export JEKYLL_ENV=production
           bundle exec jekyll build
 
+      # Optional optimization; you can comment this block out if you don't use purgecss yet
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss
-          purgecss -c purgecss.config.js
+          purgecss -c purgecss.config.js || true
 
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
