@@ -158,6 +158,7 @@ exclude:
   - README.md
   - readme_preview/
   - vendor
+  - _pages/projects
 keep_files:
   - CNAME
   - .nojekyll
