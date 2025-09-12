@@ -19,6 +19,6 @@ announcements:
   limit: 5 # leave blank to include all the news in the `_news` folder
 
 ---
-
-I am a Ph.D. student in Computer Science at the University of Michigan, advised by <a href='https://ensa.fi/'>Dr. Roya Ensafi</a>.
+I’m a Ph.D. student at the University of Michigan advised by <a href='https://ensa.fi/'>Dr. Roya Ensafi</a>, studying internet measurement and network security.
 I study network security and privacy, with an emphasis on measuring and understanding global internet censorship and its impact on free expression and access to information.
+Before academia, I spent 5+ years with Palo Alto Networks’ Cortex team creating threat detections, telemetry stitching, and response automation. I aim for research that is reproducible, deployable, and genuinely protective for people in high-risk contexts.
