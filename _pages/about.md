@@ -2,12 +2,12 @@
 layout: about
 title: about
 permalink: /
-subtitle: CSE Ph.D. student at <a href='https://umich.edu/'>University of Michigan</a>
+subtitle: Computer Science Ph.D. student at <a href='https://umich.edu/'>University of Michigan</a>
 
 profile:
   align: right
   image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
+  image_circular: true # crops the image to make it circular
   more_info: 
 
 selected_papers: false # includes a list of papers marked as "selected={true}"
