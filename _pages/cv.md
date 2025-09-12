@@ -4,7 +4,7 @@ permalink: /cv/
 title: cv
 nav: true
 nav_order: 5
-cv_pdf: example_pdf.pdf # you can also use external links here
+cv_pdf: richa_priyanka_cv.pdf # you can also use external links here
 description: Richa Priyanka, PhD CS University of Michigan CV
 toc:
   sidebar: left
