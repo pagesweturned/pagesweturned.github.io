@@ -1,4 +1,7 @@
 {
+  "photos": ["lake.webp", "black-hat.webp", "waterfront.webp", "armchair.webp"],
+  "defaultPhoto": "lake.webp",
+  "photoSwitch": true,
   "showInterests": false,
   "showIndustry": false,
   "showSquiggles": false,

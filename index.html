@@ -13,7 +13,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Courier+Prime:wght@400;700&family=Kalam:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=Rock+Salt&display=swap" rel="stylesheet">
-<script src="./image-slot.js"></script>
 <style>
   :root { --accent: #2338c4; --pen: #2338c4; --ink: #14161f; --paper: #f7f6f2; --mark: #c8401c; --redact-bg: #2338c4; --redact-fg: transparent;
     --scrawl: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='7' viewBox='0 0 160 7' preserveAspectRatio='none'><path d='M0 3.6 C 14 2.4, 26 5.4, 40 3.8 C 54 2.1, 68 5.9, 82 4.1 C 96 2.3, 110 5.4, 124 3.6 C 138 2.2, 150 4.6, 160 3.6' fill='none' stroke='%232338c4' stroke-width='1.5' stroke-linecap='round'/></svg>");
@@ -43,7 +42,10 @@
 
     <aside data-screen-label="Identity" style="flex:1 1 200px;max-width:300px;min-width:0">
       <div style="position:relative;width:100%;max-width:230px;aspect-ratio:4/5;overflow:hidden">
-        <image-slot id="portrait" shape="rect" fit="cover" style="position:absolute;inset:0;width:100%;height:100%;filter:saturate(1.08) contrast(1.03);transform:scale(1.18);transform-origin:50% 30%" placeholder="drop headshot" src="assets/portrait.webp"></image-slot>
+        <div role="img" aria-label="Richa Priyanka" style="{{ photoStyle }}"></div>
+        <sc-if value="{{ photoClickable }}">
+        <button type="button" onClick="{{ nextPhoto }}" aria-label="Show next photo" title="Next photo" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;padding:0;border:0;background:transparent;cursor:pointer;outline-offset:-3px"></button>
+        </sc-if>
       </div>
       <h1 style="margin:16px 0 2px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(26px,2.6vw,32px);letter-spacing:-0.01em;line-height:1.05;display:inline-block;position:relative;padding-bottom:2px" data-hand="0.95" data-hand-text="ऋचा प्रियंका" data-hand-font="Kalam">Richa Priyanka</h1>
       <div style="font-family:'Courier Prime',monospace;font-size:12px;line-height:1.6;text-transform:uppercase;letter-spacing:0.02em;padding:8px 0 18px;background-image:var(--scrawl-soft);background-repeat:repeat-x;background-position:0 100%;background-size:160px 7px">
@@ -250,12 +252,26 @@ class Component extends DCLogic {
     this.pageRef = React.createRef();
     this.voidRef = React.createRef();
   }
-  state = { revealed: false, idle: false, pressOpen: false, cfg: {}, visibleOn: false };
+  state = { revealed: false, idle: false, pressOpen: false, cfg: {}, cfgReady: false, photoStep: 0, visibleOn: false };
   loadConfig() {
     fetch('site-config.json', { cache: 'no-store' })
       .then(r => r.ok ? r.json() : {})
-      .then(cfg => this.setState({ cfg: cfg || {} }))
-      .catch(() => {});
+      .then(cfg => this.setState({ cfg: cfg || {}, cfgReady: true }, () => this.preloadPhotos()))
+      .catch(() => this.setState({ cfgReady: true }));
+  }
+  // Photos live in assets/photos; the list, default and click switch are set in site-config.json.
+  photoInfo() {
+    const cfg = this.state.cfg;
+    const def = cfg.defaultPhoto || (cfg.photos || [])[0] || 'lake.webp';
+    const list = (cfg.photos || []).slice();
+    if (!list.includes(def)) list.unshift(def);
+    const clickable = cfg.photoSwitch === true && list.length > 1;
+    const i = clickable ? (list.indexOf(def) + this.state.photoStep) % list.length : list.indexOf(def);
+    return { list, clickable, src: 'assets/photos/' + list[i] };
+  }
+  preloadPhotos() {
+    const { list, clickable } = this.photoInfo();
+    if (clickable) this.preloaded = list.map(f => { const im = new Image(); im.src = 'assets/photos/' + f; return im; });
   }
   buildDump() {
     const payload = 'GET /?q=Interests & Skills';
@@ -282,7 +298,12 @@ class Component extends DCLogic {
     return rows;
   }
   renderVals() {
+    const photo = this.photoInfo();
     return {
+      photoStyle: 'position:absolute;inset:0;filter:saturate(1.08) contrast(1.03);background-size:cover;background-position:center;' +
+        (this.state.cfgReady ? 'background-image:url("' + photo.src + '")' : ''),
+      photoClickable: this.state.cfgReady && photo.clickable,
+      nextPhoto: () => this.setState(s => ({ photoStep: s.photoStep + 1 })),
       wordsRef: this.wordsRef,
       pageRef: this.pageRef,
       voidRef: this.voidRef,
