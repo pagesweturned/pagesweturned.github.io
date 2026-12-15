@@ -1,2 +1,0 @@
-I am a Ph.D. student in Computer Science at the University of Michigan, advised by <a href='https://ensa.fi/'>Dr. Roya Ensafi</a>.
-I study network security and privacy, with an emphasis on measuring and understanding global internet censorship and its impact on free expression and access to information.
