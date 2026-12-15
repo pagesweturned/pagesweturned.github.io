@@ -16,10 +16,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Upload and deploy are separate jobs, with one retry, because deploying right
+  # after uploading can fail with "No artifacts named github-pages were found"
+  # (https://github.com/actions/deploy-pages/issues/451).
+  upload:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -28,5 +28,19 @@ jobs:
         with:
           path: .
           include-hidden-files: true
-      - id: deployment
+
+  deploy:
+    needs: upload
+    environment:
+      name: github-pages
+      url: ${{ steps.first.outputs.page_url || steps.retry.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: first
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.first.outcome == 'failure'
+        run: sleep 30
+      - id: retry
+        if: steps.first.outcome == 'failure'
         uses: actions/deploy-pages@v5
