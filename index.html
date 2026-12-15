@@ -2,6 +2,14 @@
 <html><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Set the theme before anything draws: saved choice first, then the device setting.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+  })();
+</script>
 <script src="support.js"></script>
 </head>
 <body>
@@ -14,34 +22,48 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Courier+Prime:wght@400;700&family=Kalam:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=Rock+Salt&display=swap" rel="stylesheet">
 <style>
-  :root { --accent: #2338c4; --pen: #2338c4; --ink: #14161f; --paper: #f7f6f2; --mark: #c8401c; --redact-bg: #2338c4; --redact-fg: transparent;
+  :root { --accent: #2338c4; --pen: #2338c4; --ink: #14161f; --paper: #f7f6f2; --mark: #c8401c; --redact-bg: var(--pen); --redact-fg: transparent;
+    --on-pen: #fff; --line: rgba(35,56,196,0.4); --grid-a: rgba(35,56,196,0.055); --grid-b: rgba(35,56,196,0.042); --grid-c: rgba(35,56,196,0.028);
     --scrawl: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='7' viewBox='0 0 160 7' preserveAspectRatio='none'><path d='M0 3.6 C 14 2.4, 26 5.4, 40 3.8 C 54 2.1, 68 5.9, 82 4.1 C 96 2.3, 110 5.4, 124 3.6 C 138 2.2, 150 4.6, 160 3.6' fill='none' stroke='%232338c4' stroke-width='1.5' stroke-linecap='round'/></svg>");
     --scrawl-soft: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='7' viewBox='0 0 160 7' preserveAspectRatio='none'><path d='M0 3.8 C 18 3, 30 5.2, 46 3.4 C 62 2.4, 74 5.2, 90 4 C 106 2.8, 118 5, 134 3.6 C 146 2.9, 154 4.3, 160 3.8' fill='none' stroke='%232338c4' stroke-width='1' stroke-opacity='0.55' stroke-linecap='round'/></svg>");
     --scrawl-box: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='100' viewBox='0 0 200 100' preserveAspectRatio='none'><path d='M3 5 C 60 2, 140 7, 197 3 C 199 34, 196 66, 198 96 C 140 99, 62 94, 4 98 C 1 68, 5 34, 3 5' fill='none' stroke='%232338c4' stroke-width='1.7' vector-effect='non-scaling-stroke' stroke-linejoin='round' stroke-linecap='round'/></svg>");
     --arrow-ne: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 10.2 C 4.4 7.6, 6.6 5.2, 9.5 2.3' fill='none' stroke='%232338c4' stroke-width='1.3' stroke-linecap='round'/><path d='M6.1 2.1 L9.9 1.9 L9.6 5.9' fill='none' stroke='%232338c4' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/></svg>");
     --arrow-dn: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M5.9 1.6 C 5.4 4.6, 6.3 7.2, 5.7 10.2' fill='none' stroke='%232338c4' stroke-width='1.3' stroke-linecap='round'/><path d='M2.5 6.9 L5.8 10.4 L8.9 6.7' fill='none' stroke='%232338c4' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
+  html.dark { color-scheme: dark; --pen: #93a0ff; --ink: #e8e6de; --paper: #11131b; --mark: #f07a56; --on-pen: #11131b;
+    --line: rgba(147,160,255,0.4); --grid-a: rgba(147,160,255,0.06); --grid-b: rgba(147,160,255,0.045); --grid-c: rgba(147,160,255,0.03);
+    --scrawl: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='7' viewBox='0 0 160 7' preserveAspectRatio='none'><path d='M0 3.6 C 14 2.4, 26 5.4, 40 3.8 C 54 2.1, 68 5.9, 82 4.1 C 96 2.3, 110 5.4, 124 3.6 C 138 2.2, 150 4.6, 160 3.6' fill='none' stroke='%2393a0ff' stroke-width='1.5' stroke-linecap='round'/></svg>");
+    --scrawl-soft: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='7' viewBox='0 0 160 7' preserveAspectRatio='none'><path d='M0 3.8 C 18 3, 30 5.2, 46 3.4 C 62 2.4, 74 5.2, 90 4 C 106 2.8, 118 5, 134 3.6 C 146 2.9, 154 4.3, 160 3.8' fill='none' stroke='%2393a0ff' stroke-width='1' stroke-opacity='0.55' stroke-linecap='round'/></svg>");
+    --scrawl-box: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='100' viewBox='0 0 200 100' preserveAspectRatio='none'><path d='M3 5 C 60 2, 140 7, 197 3 C 199 34, 196 66, 198 96 C 140 99, 62 94, 4 98 C 1 68, 5 34, 3 5' fill='none' stroke='%2393a0ff' stroke-width='1.7' vector-effect='non-scaling-stroke' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+    --arrow-ne: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 10.2 C 4.4 7.6, 6.6 5.2, 9.5 2.3' fill='none' stroke='%2393a0ff' stroke-width='1.3' stroke-linecap='round'/><path d='M6.1 2.1 L9.9 1.9 L9.6 5.9' fill='none' stroke='%2393a0ff' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    --arrow-dn: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M5.9 1.6 C 5.4 4.6, 6.3 7.2, 5.7 10.2' fill='none' stroke='%2393a0ff' stroke-width='1.3' stroke-linecap='round'/><path d='M2.5 6.9 L5.8 10.4 L8.9 6.7' fill='none' stroke='%2393a0ff' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
   * { box-sizing: border-box; }
   html { -webkit-font-smoothing: antialiased; }
   body { margin: 0; color: var(--ink); font-family: Archivo, Helvetica, Arial, sans-serif;
     background-color: var(--paper);
     background-image:
-      repeating-linear-gradient(97deg, rgba(35,56,196,0.055) 0 1px, transparent 1px 9px),
-      repeating-linear-gradient(-83deg, rgba(35,56,196,0.042) 0 1px, transparent 1px 14px),
-      repeating-linear-gradient(13deg, rgba(35,56,196,0.028) 0 1px, transparent 1px 23px); }
+      repeating-linear-gradient(97deg, var(--grid-a) 0 1px, transparent 1px 9px),
+      repeating-linear-gradient(-83deg, var(--grid-b) 0 1px, transparent 1px 14px),
+      repeating-linear-gradient(13deg, var(--grid-c) 0 1px, transparent 1px 23px); }
   a { color: var(--ink); text-decoration: none; }
   a:hover { color: var(--pen); }
-  ::selection { background: var(--pen); color: #fff; }
+  ::selection { background: var(--pen); color: var(--on-pen); }
   a.hand-on, a.hand-on *:not([data-hand-over]) { color: transparent !important; }
   html.hand-headings h2 { font-family: 'Rock Salt', cursive !important; font-size: clamp(16px,1.6vw,20px) !important; line-height: 1.5; }
 </style>
 </helmet>
 
-<div ref="{{ pageRef }}" style="min-height:100vh;overflow-x:hidden">
+<div ref="{{ pageRef }}" style="position:relative;min-height:100vh;overflow-x:hidden">
+
+  <sc-if value="{{ themeToggleShown }}">
+  <button type="button" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="position:absolute;top:8px;right:clamp(10px,1.5vw,20px);z-index:2;display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;background:transparent;color:var(--pen);cursor:pointer">
+    <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M9 1.8 A7.2 7.2 0 0 1 9 16.2 Z" fill="currentColor"></path></svg>
+  </button>
+  </sc-if>
 
   <div style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:flex-start;padding:clamp(26px,4vw,52px) clamp(16px,4vw,52px) 0;max-width:1320px;margin:0 auto">
 
     <aside data-screen-label="Identity" style="flex:1 1 260px;max-width:300px;min-width:0">
-      <div style="position:relative;width:100%;max-width:270px;aspect-ratio:4/5;overflow:hidden">
+      <div style="position:relative;width:100%;max-width:270px;aspect-ratio:3/4;overflow:hidden">
         <div role="img" aria-label="Richa Priyanka" style="{{ photoStyle }}"></div>
         <sc-if value="{{ photoClickable }}">
         <button type="button" onClick="{{ nextPhoto }}" aria-label="Show next photo" title="Next photo" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;padding:0;border:0;background:transparent;cursor:pointer;outline-offset:-3px"></button>
@@ -53,11 +75,11 @@
         <div>University of Michigan</div>
       </div>
       <div style="font-family:'Courier Prime',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.02em;display:flex;flex-direction:column">
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=DgoMCjEAAAAJ" style="display:flex;justify-content:space-between;gap:12px;padding:7px 0 11px;background-image:var(--scrawl-soft);background-repeat:repeat-x;background-position:0 100%;background-size:160px 7px" style-hover="background:var(--pen);color:#fff;padding-left:6px"><span>Google Scholar</span><span style="width:11px;height:11px;background-image:var(--arrow-ne);background-repeat:no-repeat;background-size:contain;flex:0 0 auto"></span></a>
-        <a href="mailto:richapri@umich.edu" style="display:flex;justify-content:space-between;gap:12px;padding:7px 0 11px;background-image:var(--scrawl-soft);background-repeat:repeat-x;background-position:0 100%;background-size:160px 7px" style-hover="background:var(--pen);color:#fff;padding-left:6px"><span>Email</span><span style="width:11px;height:11px;background-image:var(--arrow-ne);background-repeat:no-repeat;background-size:contain;flex:0 0 auto"></span></a>
-        <a href="https://github.com/pagesweturned" style="display:flex;justify-content:space-between;gap:12px;padding:7px 0 11px;background-image:var(--scrawl-soft);background-repeat:repeat-x;background-position:0 100%;background-size:160px 7px" style-hover="background:var(--pen);color:#fff;padding-left:6px"><span>GitHub</span><span style="width:11px;height:11px;background-image:var(--arrow-ne);background-repeat:no-repeat;background-size:contain;flex:0 0 auto"></span></a>
-        <a href="https://www.linkedin.com/in/priyankaricha" style="display:flex;justify-content:space-between;gap:12px;padding:7px 0 11px;background-image:var(--scrawl-soft);background-repeat:repeat-x;background-position:0 100%;background-size:160px 7px" style-hover="background:var(--pen);color:#fff;padding-left:6px"><span>LinkedIn</span><span style="width:11px;height:11px;background-image:var(--arrow-ne);background-repeat:no-repeat;background-size:contain;flex:0 0 auto"></span></a>
-        <a href="./assets/Richa-Priyanka-CV.pdf" style="display:flex;justify-content:space-between;gap:12px;padding:7px 0 11px;background-image:var(--scrawl-soft);background-repeat:repeat-x;background-position:0 100%;background-size:160px 7px" style-hover="background:var(--pen);color:#fff;padding-left:6px"><span>Curriculum Vitae</span><span style="width:11px;height:11px;background-image:var(--arrow-dn);background-repeat:no-repeat;background-size:contain;flex:0 0 auto"></span></a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=DgoMCjEAAAAJ" style="display:flex;justify-content:space-between;gap:12px;padding:7px 0 11px;background-image:var(--scrawl-soft);background-repeat:repeat-x;background-position:0 100%;background-size:160px 7px" style-hover="background:var(--pen);color:var(--on-pen);padding-left:6px"><span>Google Scholar</span><span style="width:11px;height:11px;background-image:var(--arrow-ne);background-repeat:no-repeat;background-size:contain;flex:0 0 auto"></span></a>
+        <a href="mailto:richapri@umich.edu" style="display:flex;justify-content:space-between;gap:12px;padding:7px 0 11px;background-image:var(--scrawl-soft);background-repeat:repeat-x;background-position:0 100%;background-size:160px 7px" style-hover="background:var(--pen);color:var(--on-pen);padding-left:6px"><span>Email</span><span style="width:11px;height:11px;background-image:var(--arrow-ne);background-repeat:no-repeat;background-size:contain;flex:0 0 auto"></span></a>
+        <a href="https://github.com/pagesweturned" style="display:flex;justify-content:space-between;gap:12px;padding:7px 0 11px;background-image:var(--scrawl-soft);background-repeat:repeat-x;background-position:0 100%;background-size:160px 7px" style-hover="background:var(--pen);color:var(--on-pen);padding-left:6px"><span>GitHub</span><span style="width:11px;height:11px;background-image:var(--arrow-ne);background-repeat:no-repeat;background-size:contain;flex:0 0 auto"></span></a>
+        <a href="https://www.linkedin.com/in/priyankaricha" style="display:flex;justify-content:space-between;gap:12px;padding:7px 0 11px;background-image:var(--scrawl-soft);background-repeat:repeat-x;background-position:0 100%;background-size:160px 7px" style-hover="background:var(--pen);color:var(--on-pen);padding-left:6px"><span>LinkedIn</span><span style="width:11px;height:11px;background-image:var(--arrow-ne);background-repeat:no-repeat;background-size:contain;flex:0 0 auto"></span></a>
+        <a href="./assets/Richa-Priyanka-CV.pdf" style="display:flex;justify-content:space-between;gap:12px;padding:7px 0 11px;background-image:var(--scrawl-soft);background-repeat:repeat-x;background-position:0 100%;background-size:160px 7px" style-hover="background:var(--pen);color:var(--on-pen);padding-left:6px"><span>Curriculum Vitae</span><span style="width:11px;height:11px;background-image:var(--arrow-dn);background-repeat:no-repeat;background-size:contain;flex:0 0 auto"></span></a>
       </div>
     </aside>
 
@@ -170,16 +192,16 @@
             <h3 style="margin:0 0 10px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(19px,2vw,25px);line-height:1.18;max-width:24ch;text-wrap:pretty">Don't Trust the Super-App: A Case Study of Russia's Max</h3>
             <div style="font-family:'Courier Prime',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.02em;opacity:0.75;margin-bottom:10px">arXiv 2026</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;font-family:'Courier Prime',monospace;font-size:12px;text-transform:uppercase">
-              <a href="https://arxiv.org/pdf/2609.11814" target="_blank" rel="noopener" style="background:var(--pen);color:#fff;padding:5px 10px" style-hover="background:var(--pen);color:#fff"><span>PDF</span> ↗</a>
+              <a href="https://arxiv.org/pdf/2609.11814" target="_blank" rel="noopener" style="background:var(--pen);color:var(--on-pen);padding:5px 10px" style-hover="background:var(--pen);color:var(--on-pen)"><span>PDF</span> ↗</a>
               <sc-if value="{{ maxSlides }}" hint-placeholder-val="{{ false }}"><a href="{{ maxSlides }}" target="_blank" rel="noopener" style="border:1px solid var(--pen);padding:5px 10px"><span>Slides</span> ↗</a></sc-if>
               <sc-if value="{{ maxTalk }}" hint-placeholder-val="{{ false }}"><a href="{{ maxTalk }}" target="_blank" rel="noopener" style="border:1px solid var(--pen);padding:5px 10px"><span>Talk</span> ↗</a></sc-if>
             </div>
           </div>
-          <p style="margin:0;font-family:'Courier Prime',monospace;font-size:12px;line-height:1.65"><span style="background:var(--pen);color:#fff;padding:0 3px">Richa Priyanka</span>, Aaron Ortwein, Joel Reardon, Michael Specter, Piyush Kumar Sharma, Roya Ensafi</p>
+          <p style="margin:0;font-family:'Courier Prime',monospace;font-size:12px;line-height:1.65"><span style="background:var(--pen);color:var(--on-pen);padding:0 3px">Richa Priyanka</span>, Aaron Ortwein, Joel Reardon, Michael Specter, Piyush Kumar Sharma, Roya Ensafi</p>
           <div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-family:'Courier Prime',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.03em">
             <span style="opacity:0.7;margin-right:4px">In the press</span>
             <sc-for list="{{ pressShown }}" as="p" hint-placeholder-count="4">
-              <a href="{{ p.url }}" target="_blank" rel="noopener" style="border:1px solid rgba(35,56,196,0.4);padding:3px 8px" style-hover="border-color:var(--pen);color:var(--pen)">{{ p.name }}</a>
+              <a href="{{ p.url }}" target="_blank" rel="noopener" style="border:1px solid var(--line);padding:3px 8px" style-hover="border-color:var(--pen);color:var(--pen)">{{ p.name }}</a>
             </sc-for>
             <button onClick="{{ pressToggle }}" style="font-family:inherit;font-size:inherit;text-transform:inherit;letter-spacing:inherit;color:var(--pen);background:transparent;border:0;padding:3px 4px;cursor:pointer;background-image:var(--scrawl-soft);background-repeat:repeat-x;background-position:0 100%;background-size:160px 7px">{{ pressToggleLabel }}</button>
           </div>
@@ -189,12 +211,12 @@
             <h3 style="margin:0 0 10px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(19px,2vw,25px);line-height:1.18;max-width:24ch;text-wrap:pretty">Technical Analysis of the Geedge Networks Firewall Source Code Leak</h3>
             <div style="font-family:'Courier Prime',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.02em;opacity:0.75;margin-bottom:10px">USENIX Security 2026</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;font-family:'Courier Prime',monospace;font-size:12px;text-transform:uppercase">
-              <a href="https://www.usenix.org/conference/usenixsecurity26/presentation/ablove" target="_blank" rel="noopener" style="background:var(--pen);color:#fff;padding:5px 10px" style-hover="background:var(--pen);color:#fff"><span>PDF</span> ↗</a>
+              <a href="https://www.usenix.org/conference/usenixsecurity26/presentation/ablove" target="_blank" rel="noopener" style="background:var(--pen);color:var(--on-pen);padding:5px 10px" style-hover="background:var(--pen);color:var(--on-pen)"><span>PDF</span> ↗</a>
               <sc-if value="{{ geedgeSlides }}" hint-placeholder-val="{{ false }}"><a href="{{ geedgeSlides }}" target="_blank" rel="noopener" style="border:1px solid var(--pen);padding:5px 10px"><span>Slides</span> ↗</a></sc-if>
               <sc-if value="{{ geedgeTalk }}" hint-placeholder-val="{{ false }}"><a href="{{ geedgeTalk }}" target="_blank" rel="noopener" style="border:1px solid var(--pen);padding:5px 10px"><span>Talk</span> ↗</a></sc-if>
             </div>
           </div>
-          <p style="margin:0;font-family:'Courier Prime',monospace;font-size:12px;line-height:1.65">Anna Ablove, Johnnie Walker, Ben Wolin, Niklas Niere, Felix Lange, Aaron Ortwein, Armin Huremagic, <span style="background:var(--pen);color:#fff;padding:0 3px">Richa Priyanka</span>, Ali Zohaib, Jade Sheffey, Nico Heitmann, J. Alex Halderman, Juraj Somorovsky, Amir Houmansadr, Roya Ensafi, Mingshi Wu, Eric Wustrow</p>
+          <p style="margin:0;font-family:'Courier Prime',monospace;font-size:12px;line-height:1.65">Anna Ablove, Johnnie Walker, Ben Wolin, Niklas Niere, Felix Lange, Aaron Ortwein, Armin Huremagic, <span style="background:var(--pen);color:var(--on-pen);padding:0 3px">Richa Priyanka</span>, Ali Zohaib, Jade Sheffey, Nico Heitmann, J. Alex Halderman, Juraj Somorovsky, Amir Houmansadr, Roya Ensafi, Mingshi Wu, Eric Wustrow</p>
         </div>
       </section>
 
@@ -211,12 +233,12 @@
             <div style="font-family:Newsreader,Georgia,serif;font-size:19px;margin-bottom:4px">Palo Alto Networks</div>
             <div style="font-family:'Courier Prime',monospace;font-size:12px;line-height:1.55">Solutions Architect, Cortex<br>BlackHat NOC</div>
           </div>
-          <div style="padding:0 18px;border-left:1px solid rgba(35,56,196,0.4)">
+          <div style="padding:0 18px;border-left:1px solid var(--line)">
             <div style="font-family:'Courier Prime',monospace;font-size:12px;text-transform:uppercase;opacity:0.75;margin-bottom:4px">2019—2020</div>
             <div style="font-family:Newsreader,Georgia,serif;font-size:19px;margin-bottom:4px">Cyware Labs</div>
             <div style="font-family:'Courier Prime',monospace;font-size:12px;line-height:1.55">Solution Scientist</div>
           </div>
-          <div style="padding:0 18px;border-left:1px solid rgba(35,56,196,0.4)">
+          <div style="padding:0 18px;border-left:1px solid var(--line)">
             <div style="font-family:'Courier Prime',monospace;font-size:12px;text-transform:uppercase;opacity:0.75;margin-bottom:4px">2016—2019</div>
             <div style="font-family:Newsreader,Georgia,serif;font-size:19px;margin-bottom:4px">Deloitte</div>
             <div style="font-family:'Courier Prime',monospace;font-size:12px;line-height:1.55">Associate Solutions Advisor</div>
@@ -252,17 +274,34 @@ class Component extends DCLogic {
     this.pageRef = React.createRef();
     this.voidRef = React.createRef();
   }
-  state = { revealed: false, idle: false, pressOpen: false, cfg: {}, cfgReady: false, photoStep: 0, visibleOn: false };
+  state = { revealed: false, idle: false, pressOpen: false, cfg: {}, cfgReady: false, photoStep: 0, visibleOn: false, dark: document.documentElement.classList.contains('dark') };
   loadConfig() {
     fetch('site-config.json', { cache: 'no-store' })
       .then(r => r.ok ? r.json() : {})
-      .then(cfg => this.setState({ cfg: cfg || {}, cfgReady: true }, () => this.preloadPhotos()))
+      .then(cfg => {
+        if (cfg && cfg.darkMode === false) this.setTheme(false);
+        this.setState({ cfg: cfg || {}, cfgReady: true }, () => this.preloadPhotos());
+      })
       .catch(() => this.setState({ cfgReady: true }));
+  }
+  // Each theme starts on its own photo: defaultPhoto in light, darkPhoto in dark.
+  setTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    this.setState({ dark: dark, photoStep: 0, themeSwitched: true });
+  }
+  initTheme() {
+    this.darkQuery = matchMedia('(prefers-color-scheme: dark)');
+    this.onDarkQuery = (e) => {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved && this.state.cfg.darkMode !== false) this.setTheme(e.matches);
+    };
+    this.darkQuery.addEventListener('change', this.onDarkQuery);
   }
   // Photos live in assets/photos; the list, default and click switch are set in site-config.json.
   photoInfo() {
     const cfg = this.state.cfg;
-    const def = cfg.defaultPhoto || (cfg.photos || [])[0] || 'lake.webp';
+    const def = (this.state.dark && cfg.darkPhoto) || cfg.defaultPhoto || (cfg.photos || [])[0] || 'IMG_0429.webp';
     const list = (cfg.photos || []).slice();
     if (!list.includes(def)) list.unshift(def);
     const clickable = cfg.photoSwitch === true && list.length > 1;
@@ -271,7 +310,9 @@ class Component extends DCLogic {
   }
   preloadPhotos() {
     const { list, clickable } = this.photoInfo();
-    if (clickable) this.preloaded = list.map(f => { const im = new Image(); im.src = 'assets/photos/' + f; return im; });
+    const cfg = this.state.cfg;
+    const files = clickable ? list : [cfg.defaultPhoto, cfg.darkMode === false ? '' : cfg.darkPhoto].filter(Boolean);
+    this.preloaded = files.map(f => { const im = new Image(); im.src = 'assets/photos/' + f; return im; });
   }
   buildDump() {
     const payload = 'GET /?q=Interests & Skills';
@@ -302,6 +343,13 @@ class Component extends DCLogic {
     return {
       photoStyle: 'position:absolute;inset:0;filter:saturate(1.08) contrast(1.03);background-size:cover;background-position:center;' +
         (this.state.cfgReady ? 'background-image:url("' + photo.src + '")' : ''),
+      themeToggleShown: this.state.cfgReady && this.state.cfg.darkMode !== false,
+      themeLabel: this.state.dark ? 'Switch to light mode' : 'Switch to dark mode',
+      toggleTheme: () => {
+        const dark = !this.state.dark;
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+        this.setTheme(dark);
+      },
       photoClickable: this.state.cfgReady && photo.clickable,
       nextPhoto: () => this.setState(s => ({ photoStep: s.photoStep + 1 })),
       wordsRef: this.wordsRef,
@@ -310,7 +358,7 @@ class Component extends DCLogic {
       showIndustry: this.state.cfg.showIndustry ?? this.props.showIndustry ?? false,
       showInterests: this.state.cfg.showInterests ?? this.props.showInterests ?? false,
       visibleStyle: 'padding:0 0.08em;background-image:linear-gradient(var(--pen),var(--pen));background-repeat:no-repeat;background-position:right center;' +
-        'transition:background-size 2800ms cubic-bezier(.45,0,.2,1),color 1800ms ease 500ms;' +
+        (this.state.themeSwitched ? '' : 'transition:background-size 2800ms cubic-bezier(.45,0,.2,1),color 1800ms ease 500ms;') +
         (this.state.visibleOn ? 'background-size:0% 100%;color:inherit' : 'background-size:100% 100%;color:var(--pen)'),
       pressShown: this.state.pressOpen ? PRESS : PRESS.slice(0, 4),
       pressToggleLabel: this.state.pressOpen ? 'Show less' : '+' + (PRESS.length - 4) + ' more',
@@ -334,6 +382,7 @@ class Component extends DCLogic {
     };
   }
   componentDidMount() {
+    this.initTheme();
     this.loadConfig();
     this.applyAccent();
     this.initHandwriting();
@@ -393,7 +442,8 @@ class Component extends DCLogic {
   applyAccent() {
     const r = document.documentElement.style;
     const c = this.props.accent;
-    if (c) { r.setProperty('--accent', c); r.setProperty('--pen', c); }
+    if (c && !this.state.dark) { r.setProperty('--accent', c); r.setProperty('--pen', c); }
+    else { r.removeProperty('--accent'); r.removeProperty('--pen'); }
     const hl = this.state.cfg.handLinks ?? this.props.handLinks ?? false;
     document.documentElement.classList.toggle('hand-links', !!hl);
     const hh = this.state.cfg.handHeadings ?? this.props.handHeadings ?? false;
@@ -550,6 +600,7 @@ class Component extends DCLogic {
     this.setState({ idle: false });
   }
   componentWillUnmount() {
+    this.darkQuery.removeEventListener('change', this.onDarkQuery);
     document.removeEventListener('mouseover', this.onLinkOver);
     document.removeEventListener('mouseout', this.onLinkOut);
     clearTimeout(this.t);

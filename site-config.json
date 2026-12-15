@@ -1,7 +1,16 @@
 {
-  "photos": ["lake.webp", "black-hat.webp", "waterfront.webp", "armchair.webp"],
-  "defaultPhoto": "lake.webp",
+  "photos": [
+    "blackhat.webp",
+    "waterfront.webp",
+    "16830.webp",
+    "IMG_0429.webp",
+    "IMG_0979.webp",
+    "_DSC4842.webp"
+  ],
+  "defaultPhoto": "IMG_0429.webp",
+  "darkPhoto": "blackhat.webp",
   "photoSwitch": true,
+  "darkMode": true,
   "showInterests": false,
   "showIndustry": false,
   "showSquiggles": false,
