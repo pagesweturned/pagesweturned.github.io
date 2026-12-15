@@ -1,11 +1,11 @@
 {
   "photos": [
-    "blackhat.webp",
-    "waterfront.webp",
-    "16830.webp",
     "IMG_0429.webp",
+    "blackhat.webp",
     "IMG_0979.webp",
-    "_DSC4842.webp"
+    "16830.webp",
+    "_DSC4842.webp",
+    "waterfront.webp"
   ],
   "defaultPhoto": "IMG_0429.webp",
   "darkPhoto": "blackhat.webp",

@@ -2,7 +2,7 @@
 
 Settings are in `site-config.json` at the root of the repo:
 
-- `photos`: files in this folder, in the order a click moves through them
+- `photos`: files in this folder, in the order a click moves through them (the first photo for the current mode always leads)
 - `defaultPhoto`: the photo shown when the page loads
 - `darkPhoto`: the photo shown first in dark mode
 - `photoSwitch`: `true` lets visitors click the photo to see the next one; `false` keeps the first photo
