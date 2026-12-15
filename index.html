@@ -48,6 +48,14 @@
   a:hover { color: var(--pen); }
   ::selection { background: var(--pen); color: var(--on-pen); }
   a.hand-on, a.hand-on *:not([data-hand-over]) { color: transparent !important; }
+  /* Photo column: full width on phones, then about a quarter of the window, up to 400px on monitors. */
+  .identity { flex: 1 1 100%; max-width: 440px; min-width: 0; }
+  .content { flex: 1 1 100%; }
+  @media (max-width: 739.98px) { .layout { padding-top: 46px !important; } } /* room for the dark mode button */
+  @media (min-width: 740px) {
+    .identity { flex: 0 0 clamp(260px, 27vw, 400px); }
+    .content { flex: 1 1 0; }
+  }
   html.hand-headings h2 { font-family: 'Rock Salt', cursive !important; font-size: clamp(16px,1.6vw,20px) !important; line-height: 1.5; }
 </style>
 </helmet>
@@ -60,10 +68,10 @@
   </button>
   </sc-if>
 
-  <div style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:flex-start;padding:clamp(26px,4vw,52px) clamp(16px,4vw,52px) 0;max-width:1320px;margin:0 auto">
+  <div class="layout" style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:flex-start;padding:clamp(26px,4vw,52px) clamp(16px,4vw,52px) 0;max-width:1440px;margin:0 auto">
 
-    <aside data-screen-label="Identity" style="flex:1 1 260px;max-width:300px;min-width:0">
-      <div style="position:relative;width:100%;max-width:270px;aspect-ratio:3/4;overflow:hidden">
+    <aside class="identity" data-screen-label="Identity">
+      <div style="position:relative;width:100%;aspect-ratio:3/4;overflow:hidden">
         <div role="img" aria-label="Richa Priyanka" style="{{ photoStyle }}"></div>
         <sc-if value="{{ photoClickable }}">
         <button type="button" onClick="{{ nextPhoto }}" aria-label="Show next photo" title="Next photo" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;padding:0;border:0;background:transparent;cursor:pointer;outline-offset:-3px"></button>
@@ -83,7 +91,7 @@
       </div>
     </aside>
 
-    <main style="flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:clamp(30px,4.5vw,60px);padding-bottom:clamp(30px,5vw,60px)">
+    <main class="content" style="min-width:0;display:flex;flex-direction:column;gap:clamp(30px,4.5vw,60px);padding-bottom:clamp(30px,5vw,60px)">
 
       <section data-screen-label="About">
         <div ref="{{ wordsRef }}" style="cursor:crosshair;user-select:none;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(25px,3.3vw,44px);line-height:1.16;letter-spacing:-0.015em;display:flex;flex-wrap:wrap;column-gap:0.26em;row-gap:0.04em;max-width:none">
@@ -197,7 +205,7 @@
               <sc-if value="{{ maxTalk }}" hint-placeholder-val="{{ false }}"><a href="{{ maxTalk }}" target="_blank" rel="noopener" style="border:1px solid var(--pen);padding:5px 10px"><span>Talk</span> ↗</a></sc-if>
             </div>
           </div>
-          <p style="margin:0;font-family:'Courier Prime',monospace;font-size:12px;line-height:1.65"><span style="background:var(--pen);color:var(--on-pen);padding:0 3px">Richa Priyanka</span>, Aaron Ortwein, Joel Reardon, Michael Specter, Piyush Kumar Sharma, Roya Ensafi</p>
+          <p style="margin:0;font-family:'Courier Prime',monospace;font-size:12px;line-height:1.65"><span style="background:var(--pen);color:var(--on-pen);padding:0 3px;white-space:nowrap">Richa Priyanka</span>, Aaron Ortwein, Joel Reardon, Michael Specter, Piyush Kumar Sharma, Roya Ensafi</p>
           <div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-family:'Courier Prime',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.03em">
             <span style="opacity:0.7;margin-right:4px">In the press</span>
             <sc-for list="{{ pressShown }}" as="p" hint-placeholder-count="4">
@@ -216,7 +224,7 @@
               <sc-if value="{{ geedgeTalk }}" hint-placeholder-val="{{ false }}"><a href="{{ geedgeTalk }}" target="_blank" rel="noopener" style="border:1px solid var(--pen);padding:5px 10px"><span>Talk</span> ↗</a></sc-if>
             </div>
           </div>
-          <p style="margin:0;font-family:'Courier Prime',monospace;font-size:12px;line-height:1.65">Anna Ablove, Johnnie Walker, Ben Wolin, Niklas Niere, Felix Lange, Aaron Ortwein, Armin Huremagic, <span style="background:var(--pen);color:var(--on-pen);padding:0 3px">Richa Priyanka</span>, Ali Zohaib, Jade Sheffey, Nico Heitmann, J. Alex Halderman, Juraj Somorovsky, Amir Houmansadr, Roya Ensafi, Mingshi Wu, Eric Wustrow</p>
+          <p style="margin:0;font-family:'Courier Prime',monospace;font-size:12px;line-height:1.65">Anna Ablove, Johnnie Walker, Ben Wolin, Niklas Niere, Felix Lange, Aaron Ortwein, Armin Huremagic, <span style="background:var(--pen);color:var(--on-pen);padding:0 3px;white-space:nowrap">Richa Priyanka</span>, Ali Zohaib, Jade Sheffey, Nico Heitmann, J. Alex Halderman, Juraj Somorovsky, Amir Houmansadr, Roya Ensafi, Mingshi Wu, Eric Wustrow</p>
         </div>
       </section>
 
@@ -250,7 +258,7 @@
     </main>
   </div>
 
-  <footer style="border-top:1px solid var(--pen);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding:16px max(clamp(16px,4vw,52px), calc((100% - 1320px) / 2 + clamp(16px,4vw,52px))) 40px;font-family:'Courier Prime',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.04em">
+  <footer style="border-top:1px solid var(--pen);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding:16px max(clamp(16px,4vw,52px), calc((100% - 1440px) / 2 + clamp(16px,4vw,52px))) 40px;font-family:'Courier Prime',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.04em">
     <span style="flex:1 1 120px;min-width:90px;height:20px;background-image:repeating-linear-gradient(90deg,var(--pen) 0 1px,transparent 1px 6px,var(--pen) 6px 8px,transparent 8px 9px,var(--mark) 9px 11px,transparent 11px 17px)"></span>
     
   </footer>
